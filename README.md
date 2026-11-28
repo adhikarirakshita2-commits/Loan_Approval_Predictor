@@ -1,24 +1,55 @@
 # Loan Approval Predictor
-Predicts whether a loan will be **approved (1)** or **rejected (0)** using
-**Logistic Regression** and **Decision Tree**.
 
-## How to run
-**Windows:** extract the zip, then double-click `run_loan.bat`.
+An interactive Streamlit app for exploring loan application data, trying applicant details, and comparing Logistic Regression and Decision Tree models.
 
-**Manual:**
-```
-pip install -r requirements.txt
-streamlit run app.py          # opens the app in your browser
-python loan_model.py          # (optional) quick text-only results
-```
+This is a machine learning class project for learning and demonstration. Its predictions should not be used to make real lending decisions.
 
-## The two files
-| File | What it does |
+## Features
+
+- **Predict:** Enter applicant details and see the model’s estimated approval probability and prediction.
+- **Data Analysis:** Explore the included dataset with interactive filters, charts, and summary statistics.
+- **Model Performance:** Compare the two models and adjust the test data size, approval threshold, and Decision Tree depth. View evaluation metrics, a confusion matrix, ROC curve, and feature importance.
+
+## Project files
+
+| File | Purpose |
 |---|---|
-| `loan_model.py` | The machine learning: load -> clean -> split -> train -> evaluate -> predict. Short functions with comments; start reading here. |
-| `app.py` | The browser screen with 3 tabs (Predict, Data Analysis, Model Performance). |
+| `app.py` | Streamlit interface with prediction, data analysis, and model performance tabs |
+| `loan_model.py` | Data preparation, model training, evaluation, and single applicant prediction |
+| `loan_data.csv` | Dataset used by the app |
+| `requirements.txt` | Python packages required to run the project |
+| `run_loan.bat` | Windows launcher that installs the required packages and starts the app |
 
-## What is dynamic?
-* **Data Analysis tab** - change the filters and every graph and number is recalculated.
-* **Model Performance tab** - choose the model, test-data size, approval threshold
-  (and tree depth); the metrics, confusion matrix, ROC curve and model comparison update instantly.
+## Models and workflow
+
+The project compares Logistic Regression and Decision Tree classifiers. It loads the CSV, removes duplicate rows, converts the target (`Y`/`N`) to numeric labels, and prepares the input features.
+
+Numerical missing values are filled with the median and scaled. Categorical missing values are filled with the most common value and encoded. The data is split into training and test sets, and the app reports metrics such as accuracy, precision, recall, F1-score, and ROC-AUC.
+
+## Requirements
+
+- Python 3.10 or later
+- The packages listed in `requirements.txt`
+
+## Run on Windows
+
+Download or extract the repository, open the project folder, and double-click `run_loan.bat`.
+
+## Run manually
+
+From the project folder, install dependencies and start the app:
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+To print a text-only evaluation of both models:
+
+```bash
+python loan_model.py
+```
+
+## Dataset
+
+The project uses `loan_data.csv`. Check the dataset’s original source and license before redistributing it. Add the source and attribution here once confirmed.
