@@ -1,10 +1,4 @@
-"""
-LOAN APPROVAL PREDICTOR - the machine learning part (no screens, no graphs).
 
-Jaypee Institute of Information Technology, Noida | MCA 1st Year | ML Lab
-Course Code: 24M15CA114
-Team: Kriti Tiwari (MCG260259), Somesh Tripathi (MCG260404),
-      Vinayak Gupta (MCG260409), Rakshita Adhikari (MCG260438)
 
 The steps of the project, in order:
     1. load_data()      read the CSV file
